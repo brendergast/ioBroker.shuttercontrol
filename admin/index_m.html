@@ -100,10 +100,10 @@
                                             <th data-name="slatEnabled" id="events_col_50" style="width: 0px" data-style="width: 0px" data-type="checkbox" class="translate">slatEnabled</th>
                                             <th data-name="slatId" id="events_col_51" data-type="text" style="width: 0px" class="translate">slatId</th>
                                             <th data-name="slatHeightUp" id="events_col_53" data-type="number" style="width: 0px" class="translate">slatHeightUp</th>
-                                            <th data-name="slatHeightDown" id="events_col_54" data-type="number" style="width: 0px" class="translate">slatHeightDown</th>
-                                            <th data-name="slatHeightDownSun" id="events_col_55" data-type="number" style="width: 0px" class="translate">slatHeightDownSun</th>
-                                            <th data-name="slatWaitTimeout" id="events_col_56" data-type="number" style="width: 0px" class="translate">slatWaitTimeout</th>
-                                            <th data-name="slatWaitInterval" id="events_col_57" data-type="number" style="width: 0px" class="translate">slatWaitInterval</th>
+                                            <th data-name="slatHeightDown" id="events_col_70" data-type="number" style="width: 0px" class="translate">slatHeightDown</th>
+                                            <th data-name="slatHeightDownSun" id="events_col_71" data-type="number" style="width: 0px" class="translate">slatHeightDownSun</th>
+                                            <th data-name="slatWaitTimeout" id="events_col_72" data-type="number" style="width: 0px" class="translate">slatWaitTimeout</th>
+                                            <th data-name="slatWaitInterval" id="events_col_73" data-type="number" style="width: 0px" class="translate">slatWaitInterval</th>
                                             <th data-name="heightCurrentId" id="events_col_60" data-type="text" style="width: 0px" class="translate">heightCurrentId</th>
                                             <th data-name="heightWaitTimeout" id="events_col_61" data-type="number" style="width: 0px" class="translate">heightWaitTimeout</th>
                                             <th data-name="triggerState" id="events_col_20" style="width: 0px" data-style="width: 0px" data-type="text" class="translate">State from Trigger</th>
@@ -130,6 +130,7 @@
                                             <th data-name="XmasLevel" id="events_col_39" style="width: 0px" data-style="width: 0px" data-type="number" class="translate">XmasLevel</th>
                                             <th data-name="betweenPosition" id="events_col_40" style="width: 0px" data-style="width: 0px" data-type="checkbox" class="translate">betweenPosition</th>
                                             <th data-name="betweenPositionLevel" id="events_col_41" style="width: 0px" data-style="width: 0px" data-type="number" class="translate">betweenPositionLevel</th>
+                                            <th data-name="useOpenWindowLevel" id="events_col_60" style="width: 0px" data-style="width: 0px" data-type="checkbox" class="translate">useOpenWindowLevel</th>
                                             <th data-name="trigDelyUp" id="events_col_40" style="width: 0px" data-style="width: 0px" data-type="number" class="translate">trigDelyUp</th>
                                             <th data-name="trigDelyDown" id="events_col_41" style="width: 0px" data-style="width: 0px" data-type="number" class="translate">trigDelyDown</th>
                                             <th data-name="sunProtectEndDely" id="events_col_42" style="width: 0px" data-style="width: 0px" data-type="number" class="translate">sunProtectEndDely</th>
@@ -947,6 +948,12 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <div class="col s12 input-field">
+                                    <input type="checkbox" id="useOpenWindowLevel" class="value" />
+                                    <label for="useOpenWindowLevel" class="translate">Also use these heights when an automatic closes with an open or tilted window</label>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col s12 l2 input-field">
                                     <input type="number" class="value" id="heightDownShutter" min=0 max=100 />
                                     <label for="heightDownShutter" class="translate"></label>
@@ -1014,12 +1021,18 @@
                 <label for="slatId" class="translate"></label>
                 <span class="translate">Object-ID slatPosition (Soll- und Ist-Neigung, ein State)</span>
             </div>
+            <div class="col s1 m2 l1">
+                <a id="slatIdPopUp" class="btn-floating waves-effect waves-light blue table-button-add trigger-add"><i class="material-icons">add</i></a>
+            </div>
         </div>
         <div class="row">
             <div class="col s12 m6 l6 input-field">
                 <input type="text" class="value" id="heightCurrentId" />
                 <label for="heightCurrentId" class="translate"></label>
                 <span class="translate">Object-ID aktuelle Höhe (Ist-Position Rollo, für Wartelogik vor der Lamelle)</span>
+            </div>
+            <div class="col s1 m2 l1">
+                <a id="heightCurrentIdPopUp" class="btn-floating waves-effect waves-light blue table-button-add trigger-add"><i class="material-icons">add</i></a>
             </div>
         </div>
         <div class="row">
@@ -1056,9 +1069,9 @@
                 <span class="translate">Wiederholungsintervall Höhenvergleich (ms)</span>
             </div>
         </div>
-        </div>
     </div>
 </li>
+
 
                                 <li>
                                     <div class="collapsible-header">
