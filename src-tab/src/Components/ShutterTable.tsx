@@ -13,6 +13,8 @@ export interface ShutterEntry {
     shutterName: string;
     /** Object ID of the shutter level (foreign state) */
     name: string;
+    /** Object ID of the slat position (foreign state), empty without slat control */
+    slatId: string;
     /** IDs relative to the instance, e.g. `shutters.autoUp.Kitchen` */
     autoState: string;
     autoDown: string;
@@ -92,8 +94,8 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
 
     /** The full state ID of a shutter attribute */
     getId(shutter: ShutterEntry, attr: keyof ShutterEntry): string {
-        if (attr === 'name') {
-            return shutter.name;
+        if (attr === 'name' || attr === 'slatId') {
+            return shutter[attr];
         }
         return `${this.props.statePrefix}.${shutter[attr]}`;
     }
@@ -111,6 +113,10 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
             if (shutter.name) {
                 ids.push(shutter.name);
                 levelIds.push(shutter.name);
+            }
+            if (shutter.slatId) {
+                ids.push(shutter.slatId);
+                levelIds.push(shutter.slatId);
             }
         }
         const unique = [...new Set(ids)];
@@ -200,9 +206,15 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
         );
     }
 
-    renderLevel(shutter: ShutterEntry): React.JSX.Element {
+    /**
+     * Slider for the level or the slat position of a shutter.
+     *
+     * @param shutter shutter
+     * @param id state ID of the value
+     * @param title title of the value, not translated
+     */
+    renderLevel(shutter: ShutterEntry, id: string, title: string): React.JSX.Element {
         const { t } = this.props;
-        const id = shutter.name;
         if (!id) {
             return <span style={{ color: t.textMuted }}>--</span>;
         }
@@ -226,7 +238,7 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
                         this.setState(prev => ({ dragging: { ...prev.dragging, [id]: newValue } }))
                     }
                     onChangeCommitted={(_e, newValue) => this.commitLevel(id, newValue)}
-                    slotProps={{ input: { 'aria-label': `${shutter.shutterName}: ${I18n.t('Shutter level')}` } }}
+                    slotProps={{ input: { 'aria-label': `${shutter.shutterName}: ${I18n.t(title)}` } }}
                 />
                 <span style={{ minWidth: 48, textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>
                     {Math.round(value)}
@@ -326,7 +338,17 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
                     }}
                 >
                     {I18n.t('Shutter level')}
-                    <div style={{ padding: '0 6px', color: t.text }}>{this.renderLevel(shutter)}</div>
+                    <div style={{ padding: '0 6px', color: t.text }}>
+                        {this.renderLevel(shutter, shutter.name, 'Shutter level')}
+                    </div>
+                    {shutter.slatId ? (
+                        <>
+                            {I18n.t('Slat position')}
+                            <div style={{ padding: '0 6px', color: t.text }}>
+                                {this.renderLevel(shutter, shutter.slatId, 'Slat position')}
+                            </div>
+                        </>
+                    ) : null}
                 </div>
             </DashboardCard>
         );
@@ -336,6 +358,8 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
         const { t } = this.props;
         const headCell = { color: t.textSecondary, fontWeight: 700, borderColor: t.divider, whiteSpace: 'nowrap' };
         const cell = { color: t.text, borderColor: t.rowDivider };
+        // the column is only shown if at least one shutter has slats
+        const hasSlats = this.props.shutters.some(shutter => shutter.slatId);
 
         return (
             <DashboardCard
@@ -358,6 +382,9 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
                                     </TableCell>
                                 ))}
                                 <TableCell sx={{ ...headCell, width: '15%' }}>{I18n.t('Shutter level')}</TableCell>
+                                {hasSlats ? (
+                                    <TableCell sx={{ ...headCell, width: '15%' }}>{I18n.t('Slat position')}</TableCell>
+                                ) : null}
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -377,7 +404,14 @@ export default class ShutterTable extends React.Component<ShutterTableProps, Shu
                                             {this.renderSwitch(shutter, sw.attr, sw.title)}
                                         </TableCell>
                                     ))}
-                                    <TableCell sx={cell}>{this.renderLevel(shutter)}</TableCell>
+                                    <TableCell sx={cell}>
+                                        {this.renderLevel(shutter, shutter.name, 'Shutter level')}
+                                    </TableCell>
+                                    {hasSlats ? (
+                                        <TableCell sx={cell}>
+                                            {this.renderLevel(shutter, shutter.slatId, 'Slat position')}
+                                        </TableCell>
+                                    ) : null}
                                 </TableRow>
                             ))}
                         </TableBody>

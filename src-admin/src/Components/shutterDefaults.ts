@@ -32,6 +32,19 @@ export interface BrightnessDefaults {
     lightsensorUp?: number | string;
 }
 
+/** Slat control: values of a new shutter and of shutters from configurations without slat control */
+export const SLAT_DEFAULTS = {
+    slatEnabled: false,
+    slatId: '',
+    heightCurrentId: '',
+    slatHeightUp: '0',
+    slatHeightDown: '0',
+    slatHeightDownSun: '45',
+    heightWaitTimeout: '1000',
+    slatWaitTimeout: '30000',
+    slatWaitInterval: '1000',
+};
+
 /** Default values of a new shutter - the same values as the former "add" button of the materialize page */
 export function getNewShutter(shutterName: string, brightness?: BrightnessDefaults): ShutterEntry {
     const entry: ShutterEntry = {
@@ -86,6 +99,7 @@ export function getNewShutter(shutterName: string, brightness?: BrightnessDefaul
         // empty: the global value is used
         lightValueDown: toStr(brightness?.lightsensorDown ?? ''),
         lightValueUp: toStr(brightness?.lightsensorUp ?? ''),
+        ...SLAT_DEFAULTS,
     };
     for (const field of RUNTIME_FIELDS) {
         entry[field] = '';

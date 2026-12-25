@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Aplicar los valores globales a todas las persianas",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "Los valores de luminosidad de las %s persianas se ajustan a %s lux (cerrar) y %s lux (abrir). Los valores propios de las persianas se sobrescriben.",
     "Apply": "Aplicar",
-    "%s shutters changed - please save the configuration": "%s persianas modificadas - guarde la configuración"
+    "%s shutters changed - please save the configuration": "%s persianas modificadas - guarde la configuración",
+    "Slat control": "Control de lamas",
+    "Control the slats": "Controlar las lamas",
+    "Object ID of the slat position": "ID de objeto de la posición de las lamas",
+    "Object ID of the actual shutter height": "ID de objeto de la altura actual",
+    "Slat position when up": "Posición de las lamas al subir",
+    "Slat position when down": "Posición de las lamas al bajar",
+    "Slat position for sun protection": "Posición de las lamas para la protección solar",
+    "Check interval of the actual shutter height": "Intervalo de comprobación de la altura actual",
+    "Maximum wait for the confirmation of the slats": "Espera máxima de la confirmación de las lamas",
+    "Check interval of the slat confirmation": "Intervalo de comprobación de la confirmación de las lamas"
 }

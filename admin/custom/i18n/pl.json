@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Zastosuj wartości globalne do wszystkich rolet",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "Wartości jasności wszystkich %s rolet zostaną ustawione na %s lux (zamykanie) i %s lux (otwieranie). Własne wartości rolet zostaną nadpisane.",
     "Apply": "Zastosuj",
-    "%s shutters changed - please save the configuration": "Zmieniono %s rolet - zapisz konfigurację"
+    "%s shutters changed - please save the configuration": "Zmieniono %s rolet - zapisz konfigurację",
+    "Slat control": "Sterowanie lamelami",
+    "Control the slats": "Steruj lamelami",
+    "Object ID of the slat position": "ID obiektu pozycji lameli",
+    "Object ID of the actual shutter height": "ID obiektu aktualnej wysokości",
+    "Slat position when up": "Pozycja lameli przy podnoszeniu",
+    "Slat position when down": "Pozycja lameli przy opuszczaniu",
+    "Slat position for sun protection": "Pozycja lameli przy ochronie przeciwsłonecznej",
+    "Check interval of the actual shutter height": "Interwał sprawdzania aktualnej wysokości",
+    "Maximum wait for the confirmation of the slats": "Maksymalny czas oczekiwania na potwierdzenie lameli",
+    "Check interval of the slat confirmation": "Interwał sprawdzania potwierdzenia lameli"
 }

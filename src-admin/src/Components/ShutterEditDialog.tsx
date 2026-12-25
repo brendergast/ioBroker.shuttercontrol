@@ -23,12 +23,13 @@ import {
     useMediaQuery,
 } from '@mui/material';
 
-import { Check, Close, ListAlt, Settings, Tune, WbSunny } from '@mui/icons-material';
+import { Blinds, Check, Close, ListAlt, Settings, Tune, WbSunny } from '@mui/icons-material';
 
 import { DialogSelectID, I18n, type AdminConnection, type IobTheme, type ThemeType } from '@iobroker/gui-components';
 
 import {
     DRIVE_OPTIONS,
+    SLAT_DEFAULTS,
     SUN_TYPE_OPTIONS,
     TRIGGER_STATE_OPTIONS,
     TYPE_DOWN_OPTIONS,
@@ -437,9 +438,100 @@ const EXTRA_SECTIONS: SectionDef[] = [
     },
 ];
 
+/** Slats of venetian blinds - a separate state of the actuator, set after the shutter has reached its level */
+const SLAT_SECTIONS: SectionDef[] = [
+    {
+        title: 'Slat control',
+        fields: [
+            { attr: 'slatEnabled', label: 'Control the slats', type: 'checkbox', size: FULL_SIZE },
+            {
+                attr: 'slatId',
+                label: 'Object ID of the slat position',
+                type: 'objectId',
+                visibleIf: 'slatEnabled',
+                size: ID_SIZE,
+                newLine: true,
+            },
+            {
+                attr: 'heightCurrentId',
+                label: 'Object ID of the actual shutter height',
+                type: 'objectId',
+                visibleIf: 'slatEnabled',
+                size: ID_SIZE,
+            },
+            {
+                attr: 'slatHeightUp',
+                label: 'Slat position when up',
+                type: 'number',
+                min: 0,
+                max: 100,
+                unit: '%',
+                visibleIf: 'slatEnabled',
+                size: NUMBER_SIZE,
+                newLine: true,
+            },
+            {
+                attr: 'slatHeightDown',
+                label: 'Slat position when down',
+                type: 'number',
+                min: 0,
+                max: 100,
+                unit: '%',
+                visibleIf: 'slatEnabled',
+                size: NUMBER_SIZE,
+            },
+            {
+                attr: 'slatHeightDownSun',
+                label: 'Slat position for sun protection',
+                type: 'number',
+                min: 0,
+                max: 100,
+                unit: '%',
+                visibleIf: 'slatEnabled',
+                size: NUMBER_SIZE,
+            },
+            {
+                attr: 'heightWaitTimeout',
+                label: 'Check interval of the actual shutter height',
+                type: 'number',
+                min: 100,
+                max: 60000,
+                step: 100,
+                unit: 'ms',
+                visibleIf: 'slatEnabled',
+                size: NUMBER_SIZE,
+                newLine: true,
+            },
+            {
+                attr: 'slatWaitTimeout',
+                label: 'Maximum wait for the confirmation of the slats',
+                type: 'number',
+                min: 0,
+                max: 300000,
+                step: 1000,
+                unit: 'ms',
+                visibleIf: 'slatEnabled',
+                size: NUMBER_SIZE,
+            },
+            {
+                attr: 'slatWaitInterval',
+                label: 'Check interval of the slat confirmation',
+                type: 'number',
+                min: 100,
+                max: 60000,
+                step: 100,
+                unit: 'ms',
+                visibleIf: 'slatEnabled',
+                size: NUMBER_SIZE,
+            },
+        ],
+    },
+];
+
 const TABS: { label: string; icon: React.JSX.Element; sections: SectionDef[] }[] = [
     { label: 'main settings', icon: <Settings />, sections: MAIN_SECTIONS },
     { label: 'sun protection settings', icon: <WbSunny />, sections: SUN_SECTIONS },
+    { label: 'Slat control', icon: <Blinds />, sections: SLAT_SECTIONS },
     { label: 'Extra Settings', icon: <Tune />, sections: EXTRA_SECTIONS },
 ];
 
@@ -482,6 +574,7 @@ export interface ShutterEditDialogProps {
 export default function ShutterEditDialog(props: ShutterEditDialogProps): React.JSX.Element {
     // shutters of older configurations get the global brightness values of the light sensor (#832)
     const [data, setData] = React.useState<ShutterEntry>(() => ({
+        ...SLAT_DEFAULTS,
         ...props.shutter,
         lightValueDown:
             props.shutter.lightValueDown === undefined

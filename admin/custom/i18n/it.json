@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Applica i valori globali a tutte le tapparelle",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "I valori di luminosità di tutte le %s tapparelle vengono impostati su %s lux (chiusura) e %s lux (apertura). I valori propri delle tapparelle vengono sovrascritti.",
     "Apply": "Applica",
-    "%s shutters changed - please save the configuration": "%s tapparelle modificate - salvare la configurazione"
+    "%s shutters changed - please save the configuration": "%s tapparelle modificate - salvare la configurazione",
+    "Slat control": "Controllo delle lamelle",
+    "Control the slats": "Controlla le lamelle",
+    "Object ID of the slat position": "ID oggetto della posizione delle lamelle",
+    "Object ID of the actual shutter height": "ID oggetto dell'altezza attuale",
+    "Slat position when up": "Posizione delle lamelle in salita",
+    "Slat position when down": "Posizione delle lamelle in discesa",
+    "Slat position for sun protection": "Posizione delle lamelle per la protezione solare",
+    "Check interval of the actual shutter height": "Intervallo di controllo dell'altezza attuale",
+    "Maximum wait for the confirmation of the slats": "Attesa massima della conferma delle lamelle",
+    "Check interval of the slat confirmation": "Intervallo di controllo della conferma delle lamelle"
 }

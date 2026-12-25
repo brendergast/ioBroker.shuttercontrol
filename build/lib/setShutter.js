@@ -1,0 +1,69 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getDriveCount = getDriveCount;
+exports.setShutterState = setShutterState;
+exports.setShutterInfo = setShutterInfo;
+const slatControl_1 = require("./slatControl");
+// number of drive commands sent - lets callers see whether a shutter was really driven
+let driveCount = 0;
+/**
+ * Number of drive commands sent since the adapter start.
+ * Callers compare two values to find out whether a shutter was driven in between.
+ *
+ * @returns count of drive commands
+ */
+function getDriveCount() {
+    return driveCount;
+}
+/**
+ * Sends the target level to the shutter and stores the auto level and auto state.
+ *
+ * @param adapter adapter instance
+ * @param shutterSettings settings of all shutters
+ * @param currentShutterSettings settings of the shutter to drive
+ * @param shutterHeight target level
+ * @param nameDevice name of the shutter used for the states
+ * @param logInfo prefix of the log message
+ */
+async function setShutterState(adapter, shutterSettings, currentShutterSettings, shutterHeight, nameDevice, logInfo) {
+    // never send an invalid level (NaN, undefined, empty) to the shutter
+    if (!Number.isFinite(parseFloat(String(shutterHeight)))) {
+        adapter.log.warn(`${logInfo} ${currentShutterSettings.shutterName}: invalid target level "${shutterHeight}" - nothing sent`);
+        return;
+    }
+    adapter.log.info(`${logInfo} Set ID: ${currentShutterSettings.shutterName} value: ${shutterHeight}%`);
+    driveCount++;
+    try {
+        await adapter.setForeignStateAsync(currentShutterSettings.name, shutterHeight, false);
+    }
+    catch (err) {
+        adapter.log.warn(`The value for ${currentShutterSettings.shutterName} could not be set: ${err}`);
+    }
+    // not awaited on purpose: the slats follow after the drive, the next shutter must not wait for them
+    void (0, slatControl_1.setSlatPosition)(adapter, currentShutterSettings, parseFloat(String(shutterHeight)), logInfo);
+    await setShutterInfo(adapter, shutterSettings, currentShutterSettings, nameDevice);
+}
+/**
+ * Stores the auto level and auto state of the shutter.
+ *
+ * @param adapter adapter instance
+ * @param shutterSettings settings of all shutters
+ * @param currentShutterSettings settings of the shutter
+ * @param nameDevice name of the shutter used for the states
+ */
+async function setShutterInfo(adapter, shutterSettings, currentShutterSettings, nameDevice) {
+    try {
+        await adapter.setStateAsync(`shutters.autoLevel.${nameDevice}`, {
+            val: parseFloat(String(currentShutterSettings.currentHeight)),
+            ack: true,
+        });
+        await adapter.setStateAsync(`shutters.autoState.${nameDevice}`, {
+            val: currentShutterSettings.currentAction,
+            ack: true,
+        });
+    }
+    catch (err) {
+        adapter.log.warn(`autoState and/or Level for Shutter ${nameDevice} could not be set: ${err}`);
+    }
+}
+//# sourceMappingURL=setShutter.js.map

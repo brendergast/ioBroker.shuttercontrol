@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Apply global values to all shutters",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.",
     "Apply": "Apply",
-    "%s shutters changed - please save the configuration": "%s shutters changed - please save the configuration"
+    "%s shutters changed - please save the configuration": "%s shutters changed - please save the configuration",
+    "Slat control": "Slat control",
+    "Control the slats": "Control the slats",
+    "Object ID of the slat position": "Object ID of the slat position",
+    "Object ID of the actual shutter height": "Object ID of the actual shutter height",
+    "Slat position when up": "Slat position when up",
+    "Slat position when down": "Slat position when down",
+    "Slat position for sun protection": "Slat position for sun protection",
+    "Check interval of the actual shutter height": "Check interval of the actual shutter height",
+    "Maximum wait for the confirmation of the slats": "Maximum wait for the confirmation of the slats",
+    "Check interval of the slat confirmation": "Check interval of the slat confirmation"
 }

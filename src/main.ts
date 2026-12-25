@@ -730,6 +730,16 @@ class Shuttercontrol extends Adapter {
                     this.shutterSettings[s].trigDelyDown = this.shutterSettings[s].trigDelyDown ? this.shutterSettings[s].trigDelyDown : '0';
                     this.shutterSettings[s].sunProtectEndDely = this.shutterSettings[s].sunProtectEndDely ? this.shutterSettings[s].sunProtectEndDely : '0';
 
+                    this.shutterSettings[s].slatHeightUp = this.shutterSettings[s].slatHeightUp != null && this.shutterSettings[s].slatHeightUp !== '' ? this.shutterSettings[s].slatHeightUp : '0';
+                    this.shutterSettings[s].slatHeightDown = this.shutterSettings[s].slatHeightDown != null && this.shutterSettings[s].slatHeightDown !== '' ? this.shutterSettings[s].slatHeightDown : '0';
+                    this.shutterSettings[s].slatHeightDownSun = this.shutterSettings[s].slatHeightDownSun != null && this.shutterSettings[s].slatHeightDownSun !== '' ? this.shutterSettings[s].slatHeightDownSun : '45';
+                    this.shutterSettings[s].heightWaitTimeout = this.shutterSettings[s].heightWaitTimeout != null && this.shutterSettings[s].heightWaitTimeout !== '' ? this.shutterSettings[s].heightWaitTimeout : '1000';
+                    this.shutterSettings[s].slatWaitTimeout = this.shutterSettings[s].slatWaitTimeout != null && this.shutterSettings[s].slatWaitTimeout !== '' ? this.shutterSettings[s].slatWaitTimeout : '30000';
+                    this.shutterSettings[s].slatWaitInterval = this.shutterSettings[s].slatWaitInterval != null && this.shutterSettings[s].slatWaitInterval !== '' ? this.shutterSettings[s].slatWaitInterval : '1000';
+                    this.shutterSettings[s].slatEnabled = this.shutterSettings[s].slatEnabled ? this.shutterSettings[s].slatEnabled : false;
+                    this.shutterSettings[s].slatId = this.shutterSettings[s].slatId ? this.shutterSettings[s].slatId : '';
+                    this.shutterSettings[s].heightCurrentId = this.shutterSettings[s].heightCurrentId ? this.shutterSettings[s].heightCurrentId : '';
+
                     this.shutterSettings[s].LateDown = this.shutterSettings[s].LateDown != null ? this.shutterSettings[s].LateDown : false;
                     this.shutterSettings[s].inSummerNotDown = this.shutterSettings[s].inSummerNotDown != null ? this.shutterSettings[s].inSummerNotDown : false;
                     this.shutterSettings[s].KeepSunProtect = this.shutterSettings[s].KeepSunProtect != null ? this.shutterSettings[s].KeepSunProtect : false;

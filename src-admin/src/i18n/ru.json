@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Применить глобальные значения ко всем рольставням",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "Значения яркости всех %s рольставней устанавливаются на %s лк (закрытие) и %s лк (открытие). Собственные значения рольставней перезаписываются.",
     "Apply": "Применить",
-    "%s shutters changed - please save the configuration": "Изменено рольставней: %s - сохраните конфигурацию"
+    "%s shutters changed - please save the configuration": "Изменено рольставней: %s - сохраните конфигурацию",
+    "Slat control": "Управление ламелями",
+    "Control the slats": "Управлять ламелями",
+    "Object ID of the slat position": "ID объекта положения ламелей",
+    "Object ID of the actual shutter height": "ID объекта текущей высоты",
+    "Slat position when up": "Положение ламелей при подъёме",
+    "Slat position when down": "Положение ламелей при опускании",
+    "Slat position for sun protection": "Положение ламелей при защите от солнца",
+    "Check interval of the actual shutter height": "Интервал проверки текущей высоты",
+    "Maximum wait for the confirmation of the slats": "Максимальное ожидание подтверждения ламелей",
+    "Check interval of the slat confirmation": "Интервал проверки подтверждения ламелей"
 }

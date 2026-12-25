@@ -295,7 +295,8 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
      * @param native configuration of the instance
      */
     static getShutters(native: Record<string, any>): ShutterEntry[] {
-        const events: { shutterName?: string; name?: string }[] = Array.isArray(native?.events) ? native.events : [];
+        const events: { shutterName?: string; name?: string; slatEnabled?: boolean | string; slatId?: string }[] =
+            Array.isArray(native?.events) ? native.events : [];
         return events
             .filter(event => event && typeof event.shutterName === 'string')
             .map(event => {
@@ -304,6 +305,7 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
                 return {
                     shutterName,
                     name: event.name || '',
+                    slatId: event.slatEnabled === true || event.slatEnabled === 'true' ? event.slatId || '' : '',
                     autoState: `shutters.autoState.${nameDevice}`,
                     autoDown: `shutters.autoDown.${nameDevice}`,
                     autoUp: `shutters.autoUp.${nameDevice}`,

@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Globale Werte auf alle Rollläden übertragen",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "Die Helligkeitswerte aller %s Rollläden werden auf %s Lux (schließen) und %s Lux (öffnen) gesetzt. Eigene Werte der Rollläden werden überschrieben.",
     "Apply": "Übertragen",
-    "%s shutters changed - please save the configuration": "%s Rollläden geändert - bitte die Konfiguration speichern"
+    "%s shutters changed - please save the configuration": "%s Rollläden geändert - bitte die Konfiguration speichern",
+    "Slat control": "Lamellensteuerung",
+    "Control the slats": "Lamellen steuern",
+    "Object ID of the slat position": "Objekt-ID der Lamellenposition",
+    "Object ID of the actual shutter height": "Objekt-ID der aktuellen Rollladenhöhe (Ist-Wert)",
+    "Slat position when up": "Lamellenposition beim Hochfahren",
+    "Slat position when down": "Lamellenposition beim Runterfahren",
+    "Slat position for sun protection": "Lamellenposition bei Sonnenschutz",
+    "Check interval of the actual shutter height": "Prüfintervall der aktuellen Rollladenhöhe",
+    "Maximum wait for the confirmation of the slats": "Maximale Wartezeit auf die Bestätigung der Lamellen",
+    "Check interval of the slat confirmation": "Prüfintervall der Lamellenbestätigung"
 }

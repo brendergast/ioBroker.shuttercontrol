@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Застосувати глобальні значення до всіх ролет",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "Значення яскравості всіх %s ролет встановлюються на %s лк (закриття) і %s лк (відкриття). Власні значення ролет перезаписуються.",
     "Apply": "Застосувати",
-    "%s shutters changed - please save the configuration": "Змінено ролет: %s - збережіть конфігурацію"
+    "%s shutters changed - please save the configuration": "Змінено ролет: %s - збережіть конфігурацію",
+    "Slat control": "Керування ламелями",
+    "Control the slats": "Керувати ламелями",
+    "Object ID of the slat position": "ID об'єкта положення ламелей",
+    "Object ID of the actual shutter height": "ID об'єкта поточної висоти",
+    "Slat position when up": "Положення ламелей під час підйому",
+    "Slat position when down": "Положення ламелей під час опускання",
+    "Slat position for sun protection": "Положення ламелей для захисту від сонця",
+    "Check interval of the actual shutter height": "Інтервал перевірки поточної висоти",
+    "Maximum wait for the confirmation of the slats": "Максимальне очікування підтвердження ламелей",
+    "Check interval of the slat confirmation": "Інтервал перевірки підтвердження ламелей"
 }

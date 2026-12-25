@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Globale waarden op alle rolluiken toepassen",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "De helderheidswaarden van alle %s rolluiken worden ingesteld op %s lux (sluiten) en %s lux (openen). Eigen waarden van de rolluiken worden overschreven.",
     "Apply": "Toepassen",
-    "%s shutters changed - please save the configuration": "%s rolluiken gewijzigd - sla de configuratie op"
+    "%s shutters changed - please save the configuration": "%s rolluiken gewijzigd - sla de configuratie op",
+    "Slat control": "Lamellenbesturing",
+    "Control the slats": "Lamellen besturen",
+    "Object ID of the slat position": "Object-ID van de lamellenpositie",
+    "Object ID of the actual shutter height": "Object-ID van de actuele hoogte",
+    "Slat position when up": "Lamellenpositie bij omhoog",
+    "Slat position when down": "Lamellenpositie bij omlaag",
+    "Slat position for sun protection": "Lamellenpositie bij zonwering",
+    "Check interval of the actual shutter height": "Controle-interval van de actuele hoogte",
+    "Maximum wait for the confirmation of the slats": "Maximale wachttijd op de bevestiging van de lamellen",
+    "Check interval of the slat confirmation": "Controle-interval van de lamellenbevestiging"
 }

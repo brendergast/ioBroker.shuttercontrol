@@ -1,0 +1,159 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.elevationDown = elevationDown;
+const sunProtect_1 = require("./sunProtect");
+const shutterAlarm_1 = require("./shutterAlarm");
+const setShutter_1 = require("./setShutter");
+const isSummerTime_1 = require("./isSummerTime");
+const windowLevel_1 = require("./windowLevel");
+/**
+ * @param [d]
+ */
+function getDate(d) {
+    d = d || new Date();
+    return `${(`0${d.getHours()}`).slice(-2)}:${(`0${d.getMinutes()}`).slice(-2)}`;
+}
+/**
+ * Closes the shutters of type elevation when the sun elevation falls below the configured value
+ *
+ * @param adapter adapter instance
+ * @param elevation current sun elevation
+ * @param azimuth current sun azimuth
+ * @param shutterSettings all shutter settings
+ */
+async function elevationDown(adapter, elevation, azimuth, shutterSettings) {
+    if (shutterSettings) {
+        const driveDelayUpAstro = adapter.config.driveDelayUpAstro != 0 ? adapter.config.driveDelayUpAstro * 1000 : 20;
+        const resLiving = shutterSettings.filter((d) => d.typeDown == 'elevation');
+        const result = resLiving.filter((d) => d.enabled === true || d.enabled === 'true');
+        for (let i = 0; i < result.length; i++) {
+            for (let s = 0; s < shutterSettings.length; s++) {
+                if (shutterSettings[s].shutterName == result[i].shutterName) {
+                    const inSummerNotDown = await (0, isSummerTime_1.CheckInSummerNotDown)(adapter, shutterSettings[s]);
+                    const XmasLevel = await (0, isSummerTime_1.GetXmasLevel)(adapter, shutterSettings[s]);
+                    const nameDevice = shutterSettings[s].shutterName.replace(/[.;, ]/g, '_');
+                    const pendingAlarm = await (0, shutterAlarm_1.checkPendingAlarm)(adapter, shutterSettings[s]);
+                    const statusAlarmFrost = await (0, shutterAlarm_1.checkFrostAlarm)(adapter, shutterSettings[s]);
+                    let targetLevel2Set = 0;
+                    let downAction = 'down';
+                    // between Position Level
+                    if (getDate() < adapter.config.betweenPositionTime) {
+                        targetLevel2Set = shutterSettings[s].betweenPosition == true ? parseFloat(String(shutterSettings[s].betweenPositionLevel)) : parseFloat(String(shutterSettings[s].heightDown));
+                        downAction = shutterSettings[s].betweenPosition == true ? 'middle' : 'down';
+                    }
+                    else {
+                        targetLevel2Set = parseFloat(String(shutterSettings[s].heightDown));
+                        downAction = 'down';
+                    }
+                    // xmas level or standard down level
+                    targetLevel2Set = XmasLevel > -1 ? XmasLevel : targetLevel2Set;
+                    downAction = XmasLevel > -1 ? 'Xmas' : downAction;
+                    // position to return to after an alarm - stored below only if the shutter is really driven (or waits for an alarm)
+                    const alarmTriggerLevel = targetLevel2Set;
+                    const alarmTriggerAction = downAction;
+                    // overwrite target position and downAction if frost alarm is set.
+                    if (statusAlarmFrost && shutterSettings[s].enableAlarmFrost == true && downAction != 'Xmas') {
+                        targetLevel2Set = parseFloat(String(adapter.config.alarmFrostLevel));
+                        downAction = 'frost';
+                    }
+                    if (!inSummerNotDown) {
+                        const _autoDownState = await adapter.getStateAsync(`shutters.autoDown.${nameDevice}`).catch((e) => adapter.log.warn(e));
+                        if (_autoDownState?.val === true) {
+                            const elevationEnd = (Number(shutterSettings[s].elevation) - 1);
+                            if (elevation <= Number(shutterSettings[s].elevation) &&
+                                elevation >= elevationEnd &&
+                                shutterSettings[s].currentAction != 'down' &&
+                                azimuth > 180) {
+                                shutterSettings[s].alarmTriggerLevel = alarmTriggerLevel;
+                                shutterSettings[s].alarmTriggerAction = alarmTriggerAction;
+                                if (pendingAlarm == false) {
+                                    const _triggerState = shutterSettings[s].triggerID != '' ? await adapter.getForeignStateAsync(shutterSettings[s].triggerID).catch((e) => adapter.log.warn(e)) : null;
+                                    const mustValue = (`${shutterSettings[s].triggerState}`);
+                                    const mustValueTilted = shutterSettings[s].triggerStateTilted == 'none' ? (`${shutterSettings[s].triggerState}`) : (`${shutterSettings[s].triggerStateTilted}`);
+                                    const currentValue = _triggerState?.val !== null && _triggerState?.val !== undefined ? (`${_triggerState.val}`) : '';
+                                    if (currentValue === mustValue ||
+                                        currentValue === mustValueTilted ||
+                                        (currentValue != mustValue &&
+                                            currentValue != mustValueTilted &&
+                                            shutterSettings[s].autoDrive != 'onlyUp' &&
+                                            shutterSettings[s].autoDrive != 'off')) {
+                                        const _shutterState = await adapter.getForeignStateAsync(shutterSettings[s].name).catch((e) => adapter.log.warn(e));
+                                        if (_shutterState?.val !== null && _shutterState?.val !== undefined &&
+                                            Math.round(_shutterState.val / adapter.config.shutterStateRound) * adapter.config.shutterStateRound != targetLevel2Set) {
+                                            shutterSettings[s].currentHeight = targetLevel2Set;
+                                            shutterSettings[s].currentAction = downAction;
+                                            shutterSettings[s].lastAutoAction = 'Elevation_down';
+                                            shutterSettings[s].triggerHeight = targetLevel2Set; // reset Trigger
+                                            shutterSettings[s].triggerAction = downAction; // reset Trigger
+                                            await (0, setShutter_1.setShutterState)(adapter, shutterSettings, shutterSettings[s], targetLevel2Set, nameDevice, 'Elevation Down #3');
+                                            adapter.log.debug(`last automatic Action for ${shutterSettings[s].shutterName}: ${shutterSettings[s].lastAutoAction}`);
+                                            adapter.log.debug(`save current height: ${shutterSettings[s].currentHeight}% from ${shutterSettings[s].shutterName}`);
+                                        }
+                                        else if (_shutterState?.val !== null && _shutterState?.val !== undefined &&
+                                            Math.round(_shutterState.val / adapter.config.shutterStateRound) * adapter.config.shutterStateRound == targetLevel2Set) {
+                                            shutterSettings[s].currentHeight = targetLevel2Set;
+                                            shutterSettings[s].currentAction = downAction;
+                                            await (0, setShutter_1.setShutterInfo)(adapter, shutterSettings, shutterSettings[s], nameDevice);
+                                            adapter.log.debug(`Elevation down ${shutterSettings[s].shutterName} already down at: ${targetLevel2Set}% - setting current action: ${shutterSettings[s].currentAction}`);
+                                        }
+                                        // the shutter is closed first and only then moved to the ventilation height
+                                        (0, windowLevel_1.driveWindowLevel)(adapter, shutterSettings, shutterSettings[s], targetLevel2Set, downAction, nameDevice)
+                                            .catch((e) => adapter.log.warn(`#driveWindowLevel: ${e}`));
+                                    }
+                                    else if (shutterSettings[s].triggerID == '') {
+                                        const _shutterState = await adapter.getForeignStateAsync(shutterSettings[s].name).catch((e) => adapter.log.warn(e));
+                                        if (_shutterState?.val !== null && _shutterState?.val !== undefined &&
+                                            Math.round(_shutterState.val / adapter.config.shutterStateRound) * adapter.config.shutterStateRound != targetLevel2Set) {
+                                            shutterSettings[s].currentHeight = targetLevel2Set;
+                                            shutterSettings[s].currentAction = downAction;
+                                            shutterSettings[s].lastAutoAction = 'Elevation_down';
+                                            await (0, setShutter_1.setShutterState)(adapter, shutterSettings, shutterSettings[s], targetLevel2Set, nameDevice, 'Elevation Down #4');
+                                            adapter.log.debug(`last automatic Action for ${shutterSettings[s].shutterName}: ${shutterSettings[s].lastAutoAction}`);
+                                            adapter.log.debug(`save current height: ${shutterSettings[s].currentHeight}% from ${shutterSettings[s].shutterName}`);
+                                        }
+                                        else if (_shutterState?.val !== null && _shutterState?.val !== undefined &&
+                                            Math.round(_shutterState.val / adapter.config.shutterStateRound) * adapter.config.shutterStateRound == targetLevel2Set) {
+                                            shutterSettings[s].currentHeight = targetLevel2Set;
+                                            shutterSettings[s].currentAction = downAction;
+                                            adapter.log.debug(`elevation down ${shutterSettings[s].shutterName} already down at: ${targetLevel2Set}% - setting current action: ${shutterSettings[s].currentAction}`);
+                                            await (0, setShutter_1.setShutterInfo)(adapter, shutterSettings, shutterSettings[s], nameDevice);
+                                        }
+                                    }
+                                    else if (currentValue != mustValue &&
+                                        currentValue != mustValueTilted &&
+                                        shutterSettings[s].driveAfterClose == true) {
+                                        const _shutterState = await adapter.getForeignStateAsync(shutterSettings[s].name).catch((e) => adapter.log.warn(e));
+                                        if (_shutterState?.val !== null && _shutterState?.val !== undefined &&
+                                            Math.round(_shutterState.val / adapter.config.shutterStateRound) * adapter.config.shutterStateRound != targetLevel2Set) {
+                                            shutterSettings[s].triggerHeight = targetLevel2Set;
+                                            shutterSettings[s].triggerAction = downAction;
+                                            adapter.log.info(`#5 Will close ID: ${shutterSettings[s].shutterName} value: ${targetLevel2Set}% after the window has been closed`);
+                                            adapter.log.debug(`save new trigger height: ${targetLevel2Set}%`);
+                                            adapter.log.debug(`save new trigger action: ${shutterSettings[s].triggerAction}`);
+                                        }
+                                    }
+                                    else {
+                                        adapter.log.info(`Elevation down not moving now due to active alarm: ${shutterSettings[s].shutterName} value: ${targetLevel2Set}%`);
+                                        shutterSettings[s].alarmTriggerLevel = targetLevel2Set;
+                                        shutterSettings[s].alarmTriggerAction = downAction;
+                                    }
+                                    await adapter.delay(driveDelayUpAstro);
+                                }
+                                else {
+                                    adapter.log.info(`Elevation down not moving now due to active alarm: ${shutterSettings[s].shutterName} value: ${targetLevel2Set}%`);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        adapter.setTimeout(async function () {
+            if (elevation <= adapter.config.sunProtEndElevation) {
+                void (0, sunProtect_1.sunProtect)(adapter, elevation, azimuth, shutterSettings);
+            }
+        }, 120000);
+        return (shutterSettings);
+    }
+}
+//# sourceMappingURL=elevationDown.js.map

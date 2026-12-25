@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "Appliquer les valeurs globales à tous les volets",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "Les valeurs de luminosité des %s volets sont réglées sur %s lux (fermeture) et %s lux (ouverture). Les valeurs propres des volets sont écrasées.",
     "Apply": "Appliquer",
-    "%s shutters changed - please save the configuration": "%s volets modifiés - veuillez enregistrer la configuration"
+    "%s shutters changed - please save the configuration": "%s volets modifiés - veuillez enregistrer la configuration",
+    "Slat control": "Commande des lamelles",
+    "Control the slats": "Commander les lamelles",
+    "Object ID of the slat position": "ID objet de la position des lamelles",
+    "Object ID of the actual shutter height": "ID objet de la hauteur actuelle du volet",
+    "Slat position when up": "Position des lamelles à la montée",
+    "Slat position when down": "Position des lamelles à la descente",
+    "Slat position for sun protection": "Position des lamelles pour la protection solaire",
+    "Check interval of the actual shutter height": "Intervalle de contrôle de la hauteur actuelle",
+    "Maximum wait for the confirmation of the slats": "Attente maximale de la confirmation des lamelles",
+    "Check interval of the slat confirmation": "Intervalle de contrôle de la confirmation des lamelles"
 }

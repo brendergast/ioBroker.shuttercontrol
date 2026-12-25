@@ -78,6 +78,21 @@ export interface ShutterSettings {
     lightValueDown?: ShutterValue;
     /** brightness value for opening with the light sensor - empty: global value lightsensorUp (#832) */
     lightValueUp?: ShutterValue;
+    /** slat control (venetian blinds) - missing in older configurations */
+    slatEnabled?: ShutterFlag;
+    /** object ID of the slat position, used for writing and reading */
+    slatId?: string;
+    /** object ID of the actual level - the slats are set after the shutter has reached its target level */
+    heightCurrentId?: string;
+    slatHeightUp?: ShutterValue;
+    slatHeightDown?: ShutterValue;
+    slatHeightDownSun?: ShutterValue;
+    /** check interval of the actual level in ms */
+    heightWaitTimeout?: ShutterValue;
+    /** maximum wait for the acknowledgement of the previous slat command in ms */
+    slatWaitTimeout?: ShutterValue;
+    /** check interval of the acknowledgement in ms */
+    slatWaitInterval?: ShutterValue;
 
     // ---- runtime fields, written by the backend ----
     currentAction: string;

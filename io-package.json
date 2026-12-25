@@ -337,7 +337,16 @@
         "enableAlarmFrost": false,
         "enableAlarmFire": false,
         "lightValueDown": "400",
-        "lightValueUp": "500"
+        "lightValueUp": "500",
+        "slatEnabled": false,
+        "slatId": "",
+        "heightCurrentId": "",
+        "slatHeightUp": "0",
+        "slatHeightDown": "0",
+        "slatHeightDownSun": "45",
+        "heightWaitTimeout": "1000",
+        "slatWaitTimeout": "30000",
+        "slatWaitInterval": "1000"
       }
     ]
   },

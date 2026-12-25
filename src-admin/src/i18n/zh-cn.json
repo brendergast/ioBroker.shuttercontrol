@@ -111,5 +111,15 @@
     "Apply global values to all shutters": "将全局值应用于所有卷帘",
     "The brightness values of all %s shutters are set to %s lux (down) and %s lux (up). Own values of the shutters are overwritten.": "所有 %s 个卷帘的亮度值将设置为 %s 勒克斯（关闭）和 %s 勒克斯（打开）。卷帘自己的值将被覆盖。",
     "Apply": "应用",
-    "%s shutters changed - please save the configuration": "已更改 %s 个卷帘 - 请保存配置"
+    "%s shutters changed - please save the configuration": "已更改 %s 个卷帘 - 请保存配置",
+    "Slat control": "叶片控制",
+    "Control the slats": "控制叶片",
+    "Object ID of the slat position": "叶片位置的对象 ID",
+    "Object ID of the actual shutter height": "当前高度的对象 ID",
+    "Slat position when up": "上升时的叶片位置",
+    "Slat position when down": "下降时的叶片位置",
+    "Slat position for sun protection": "遮阳时的叶片位置",
+    "Check interval of the actual shutter height": "当前高度的检查间隔",
+    "Maximum wait for the confirmation of the slats": "等待叶片确认的最长时间",
+    "Check interval of the slat confirmation": "叶片确认的检查间隔"
 }

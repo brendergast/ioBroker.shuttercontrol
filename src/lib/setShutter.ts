@@ -1,3 +1,4 @@
+import { setSlatPosition } from './slatControl';
 import type { ShutterSettings } from './types';
 
 // number of drive commands sent - lets callers see whether a shutter was really driven
@@ -47,6 +48,9 @@ export async function setShutterState(
     } catch (err) {
         adapter.log.warn(`The value for ${currentShutterSettings.shutterName} could not be set: ${err}`);
     }
+
+    // not awaited on purpose: the slats follow after the drive, the next shutter must not wait for them
+    void setSlatPosition(adapter, currentShutterSettings, parseFloat(String(shutterHeight)), logInfo);
 
     await setShutterInfo(adapter, shutterSettings, currentShutterSettings, nameDevice);
 }
