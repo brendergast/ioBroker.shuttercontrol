@@ -45,7 +45,7 @@ When the adapter crashes or an other Code error happens, this error message that
 ## Changelog
 <!-- ### __WORK IN PROGRESS__ -->
 ### __WORK IN PROGRESS__
-* (brendergast) Slat control for venetian blinds: own slat positions for up, down and sun protection per shutter, set after the shutter has reached its level; a newer command drops an outdated slat position
+* (brendergast) Slat control for venetian blinds: own slat positions for up, down and sun protection per shutter, set after the shutter has reached its level; a newer command drops an outdated slat position; the shutter tab shows a slider for the slat position
 
 ### 3.0.3 (2026-12-25)
 * (simatec) Commands written with ack=false to the switches (`shutters.autoUp`, `autoDown`, `autoSun` and `control.*`) and to the buttons below `control` are now acknowledged with ack=true, also those written while the adapter was stopped (such a button press does not start a drive)
